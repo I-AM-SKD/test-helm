@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello World</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 id="message" aria-live="polite">&nbsp;</h1>
+
+    <div class="panel">
+      <dl>
+        <div><dt>App version</dt><dd id="version">–</dd></div>
+        <div><dt>Request</dt><dd>GET /api/hello</dd></div>
+        <div><dt>Status</dt><dd id="status">–</dd></div>
+        <div><dt>Round trip</dt><dd id="duration">–</dd></div>
+        <div><dt>Server time</dt><dd id="time">–</dd></div>
+      </dl>
+      <button id="refresh" type="button">Say hello again</button>
+    </div>
+  </main>
+
+  <script src="vendor/axios.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

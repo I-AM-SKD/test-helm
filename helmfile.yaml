@@ -1,0 +1,18 @@
+releases:
+  - name: my-node-helm-chart
+    namespace: default
+    chart: ./node-helm-hello-world
+    installed: true
+
+# --- Using the chart from Git instead (needs the helm-git plugin) ---
+# 1. Push this project to GitHub, then replace <username> below.
+# 2. Uncomment the "repositories" block.
+# 3. In the release above, change the chart line to:
+#      chart: my-git-charts/node-helm-hello-world
+#
+# URL format: git+https://<repo>@<folder containing the charts>?ref=<branch or tag>
+# Nothing after the @ means the chart folder is at the top of the repo.
+#
+# repositories:
+#   - name: my-git-charts
+#     url: git+https://github.com/<username>/test-helm@?ref=main
