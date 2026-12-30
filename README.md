@@ -4,6 +4,38 @@ A small Express app that says hello, plus the Helm chart I use to run it on Kube
 
 The page calls `/api/hello` and shows the reply, the app version and how long the request took.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    helm["Helm or Helmfile"]
+    hub["Docker Hub<br/>app image 1.1.0"]
+    browser["Browser"]
+
+    subgraph k8s["Kubernetes cluster"]
+        deploy["Deployment<br/>1 replica"]
+        service["Service<br/>port 3000"]
+        pod["Pod<br/>Node.js app"]
+    end
+
+    helm -->|creates| deploy
+    helm -->|creates| service
+    deploy -->|keeps running| pod
+    hub -->|image| pod
+    browser -->|kubectl port-forward| service
+    service --> pod
+```
+
+How it works:
+
+1. The app is built into a Docker image and pushed to Docker Hub.
+2. `helm install` or `helmfile sync` reads the chart and creates a Deployment and a Service in the cluster.
+3. The Deployment starts a pod from the image and replaces it if it stops.
+4. The Service gives the pod one fixed address, so it can still be reached after the pod is replaced.
+5. Kubernetes checks the app over HTTP. It restarts the container if the liveness check fails, and stops sending it traffic if the readiness check fails.
+
+The container runs as a non-root user and is limited to 0.1 CPU and 128 MB of memory.
+
 ## Run it locally
 
 ```bash
